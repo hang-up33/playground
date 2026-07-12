@@ -1,0 +1,202 @@
+<meta charset="UTF-8">
+<title>このセッションのコンテキスト内訳</title>
+<style>
+  .viz-root {
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --grid:           #e1e0d9;
+    --baseline:       #c3c2b7;
+    --bar:            #2a78d6;
+    --bar-hover:      #1c5cab;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+    padding: 24px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --grid:           #2c2c2a;
+      --baseline:       #383835;
+      --bar:            #3987e5;
+      --bar-hover:      #2a78d6;
+    }
+  }
+  .viz-card {
+    background: var(--surface-1);
+    border-radius: 8px;
+    padding: 20px 24px 8px;
+  }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 12px; color: var(--text-secondary); margin: 0 0 20px; }
+  .row { margin-bottom: 20px; }
+  .row .cat { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .bar-wrap { position: relative; height: 18px; }
+  .bar {
+    position: absolute; left: 0; top: 0; height: 18px; width: var(--w); background: var(--bar);
+    border-radius: 0 4px 4px 0; cursor: pointer;
+  }
+  .bar:hover, .bar:focus-visible { background: var(--bar-hover); outline: none; }
+  .val {
+    position: absolute; top: 0; font-size: 12px; line-height: 18px;
+    font-variant-numeric: tabular-nums; color: var(--text-primary); font-weight: 500;
+  }
+  .val.inside { color: #fff; left: 8px; }
+  .val.outside { left: calc(var(--w) + 6px); }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);
+    margin: 16px 0 12px; border-top: 1px solid var(--baseline); padding-top: 4px; }
+  .tooltip {
+    position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+    font-size: 12px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity 0.08s ease;
+    z-index: 10; white-space: nowrap;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip b { font-variant-numeric: tabular-nums; }
+  table.data-table {
+    width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 20px;
+  }
+  table.data-table caption {
+    text-align: left; font-size: 11px; color: var(--text-muted); margin-bottom: 6px;
+  }
+  table.data-table th, table.data-table td {
+    text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--grid);
+    font-variant-numeric: tabular-nums;
+  }
+  table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+  details summary { font-size: 12px; color: var(--text-secondary); cursor: pointer; margin-top: 4px; }
+</style>
+
+<div class="viz-root">
+  <div class="viz-card">
+    <p class="viz-title">このセッションのコンテキスト内訳</p>
+    <p class="viz-sub">/context 実行時点、46k / 967k トークン中の内訳（カテゴリ別、多い順）</p>
+
+    <div id="chart">
+      <div class="row" style="--w:96.43%">
+        <span class="cat" id="cat-1">MCPツール(deferred・未使用)</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-1 val-1"></div>
+          <span class="val inside" id="val-1">67,500</span>
+        </div>
+      </div>
+      <div class="row" style="--w:28.14%">
+        <span class="cat" id="cat-2">システムツール(deferred)</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-2 val-2"></div>
+          <span class="val inside" id="val-2">19,700</span>
+        </div>
+      </div>
+      <div class="row" style="--w:23.43%">
+        <span class="cat" id="cat-3">システムツール</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-3 val-3"></div>
+          <span class="val inside" id="val-3">16,400</span>
+        </div>
+      </div>
+      <div class="row" style="--w:19.71%">
+        <span class="cat" id="cat-4">メッセージ履歴</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-4 val-4"></div>
+          <span class="val outside" id="val-4">13,800</span>
+        </div>
+      </div>
+      <div class="row" style="--w:12.71%">
+        <span class="cat" id="cat-5">システムプロンプト</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-5 val-5"></div>
+          <span class="val outside" id="val-5">8,900</span>
+        </div>
+      </div>
+      <div class="row" style="--w:6.71%">
+        <span class="cat" id="cat-6">MCPツール(有効)</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-6 val-6"></div>
+          <span class="val outside" id="val-6">4,700</span>
+        </div>
+      </div>
+      <div class="row" style="--w:2.86%">
+        <span class="cat" id="cat-7">スキル</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-7 val-7"></div>
+          <span class="val outside" id="val-7">2,000</span>
+        </div>
+      </div>
+      <div class="row" style="--w:0.85%">
+        <span class="cat" id="cat-8">メモリファイル(CLAUDE.md)</span>
+        <div class="bar-wrap">
+          <div class="bar" tabindex="0" role="img" aria-labelledby="cat-8 val-8"></div>
+          <span class="val outside" id="val-8">596</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="axis">
+      <span>0</span><span>20,000</span><span>40,000</span><span>60,000</span><span>70,000</span>
+    </div>
+
+    <!-- Deliberately static, not generated from the bars above: this is the
+         table-view fallback the dataviz skill's accessibility pass requires,
+         kept independent so it still renders with script disabled. Update it
+         alongside the rows above when the underlying numbers change. -->
+    <details>
+      <summary>表で見る</summary>
+      <table class="data-table">
+        <caption>カテゴリ別トークン使用量</caption>
+        <thead><tr><th>カテゴリ</th><th>トークン</th></tr></thead>
+        <tbody>
+          <tr><td>MCPツール(deferred・未使用)</td><td>67,500</td></tr>
+          <tr><td>システムツール(deferred)</td><td>19,700</td></tr>
+          <tr><td>システムツール</td><td>16,400</td></tr>
+          <tr><td>メッセージ履歴</td><td>13,800</td></tr>
+          <tr><td>システムプロンプト</td><td>8,900</td></tr>
+          <tr><td>MCPツール(有効)</td><td>4,700</td></tr>
+          <tr><td>スキル</td><td>2,000</td></tr>
+          <tr><td>メモリファイル(CLAUDE.md)</td><td>596</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+  // Progressive enhancement only: bars, labels and the table above are plain
+  // HTML already in the document. This just adds the hover/focus tooltip;
+  // if a sandboxed preview blocks script execution, the chart still reads fine.
+  const tooltip = document.getElementById("tooltip");
+  const catNode = document.createTextNode("");
+  const strong = document.createElement("b");
+  tooltip.append(catNode, strong);
+
+  document.querySelectorAll(".bar").forEach((bar) => {
+    const row = bar.closest(".row");
+    const cat = row.querySelector(".cat").textContent;
+    const val = row.querySelector(".val").textContent.trim();
+
+    const show = (e) => {
+      catNode.textContent = cat + ": ";
+      strong.textContent = val + " トークン";
+      tooltip.classList.add("show");
+      let x = e.clientX, y = e.clientY;
+      if (x == null) {
+        const rect = bar.getBoundingClientRect();
+        x = rect.right; y = rect.top;
+      }
+      tooltip.style.left = (x + 12) + "px";
+      tooltip.style.top = (y - 28) + "px";
+    };
+    bar.addEventListener("pointermove", show);
+    bar.addEventListener("focus", show);
+    bar.addEventListener("pointerleave", () => tooltip.classList.remove("show"));
+    bar.addEventListener("blur", () => tooltip.classList.remove("show"));
+  });
+</script>
